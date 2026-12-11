@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аруукенин кыз узатуусу</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f3e9da;
+ color:#705638;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+.cover{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(#fffaf0,#e6d3b6);
+ transition:opacity 1.5s,visibility 1.5s;
+}
+.envelope{
+ width:85%;
+ max-width:400px;
+ height:260px;
+ position:relative;
+ background:#f8eddb;
+ border:1px solid #bd9a62;
+ box-shadow:0 15px 35px #76552d33;
+ cursor:pointer;
+}
+.flap{
+ position:absolute;
+ inset:0 0 auto;
+ height:65%;
+ background:#fff7e9;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;
+ transition:transform 1s;
+ z-index:2;
+}
+.seal{
+ position:absolute;
+ top:45%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:#b18a4c;
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ z-index:3;
+}
+.envelope-label{
+ position:absolute;
+ top:75%;
+ width:100%;
+ font-size:14px;
+ letter-spacing:2px;
+}
+.cover.open .flap{transform:rotateX(180deg)}
+.cover.open .envelope{
+ animation:fly 1.7s forwards;
+}
+.cover.open{animation:hide 1s 1.2s forwards}
+@keyframes fly{
+ to{transform:translateY(-120vh)}
+}
+@keyframes hide{
+ to{opacity:0;visibility:hidden}
+}
+main{
+ max-width:700px;
+ margin:auto;
+ padding:35px 16px;
+}
+h1{
+ color:#8e2925;
+ font-size:55px;
+ font-weight:normal;
+}
+h2{
+ font-weight:normal;
+ color:#9b7441;
+}
+.ornament{
+ color:#b18a4c;
+ font-size:27px;
+ margin:20px;
+}
+.panel{
+ margin:35px auto;
+ padding:30px 20px;
+ background:#fffaf1;
+ border:2px solid #c4a36d;
+ outline:1px solid #c4a36d;
+ outline-offset:5px;
+ border-radius:35px 10px;
+}
+.panel p{
+ font-size:18px;
+ line-height:1.8;
+}
+.photos{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:30px 0;
+}
+.photos img{
+ width:100%;
+ height:340px;
+ object-fit:cover;
+ border:5px solid #fffaf1;
+ border-radius:150px 150px 12px 12px;
+}
+.details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.detail{
+ padding:20px 8px;
+ background:#f6eddf;
+ border:1px solid #c4a36d;
+ border-radius:15px;
+}
+.detail strong{
+ display:block;
+ color:#8e2925;
+ font-size:23px;
+ margin-top:10px;
+}
+.map{
+ display:inline-block;
+ padding:13px 25px;
+ background:#a17b47;
+ color:white;
+ text-decoration:none;
+ border-radius:30px;
+ margin-top:15px;
+}
+.lang{
+ position:fixed;
+ right:12px;
+ top:12px;
+ z-index:5;
+ border:1px solid #b18a4c;
+ background:#fffaf1;
+ padding:9px 15px;
+ border-radius:20px;
+ color:#705638;
+}
+footer{padding:35px 10px}
+@media(max-width:430px){
+ .photos img{height:260px}
+ h1{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="lang" onclick="changeLang()" id="lang">РУС</button>
+
+<div class="cover" id="cover">
+ <div class="envelope" onclick="openInvite()">
+  <div class="flap"></div>
+  <div class="seal">А</div>
+  <div class="envelope-label" id="openText">
+   ЧАКЫРУУНУ АЧУУ ҮЧҮН БАСЫҢЫЗ
+  </div>
+ </div>
+</div>
+
+<audio id="music" src="assets/music.mp3" loop></audio>
+
+<main>
+
+ <div class="ornament">❧ ✧ ❧</div>
+ <p id="subtitle">КЫЗ УЗАТУУ ТОЮНА ЧАКЫРАБЫЗ</p>
+
+ <h1>Арууке</h1>
+
+ <div class="ornament">✦ ❀ ✦</div>
+
+ <section class="panel">
+  <p id="text1">
+   Кызыбыз — үйүбүздүн кубанычы,
+   жүрөгүбүздүн жылуулугу.
+  </p>
+
+  <p id="text2">
+   Бүгүн аны ак тилек, ак бата менен
+   жаңы өмүргө узатып жатабыз!
+  </p>
+
+  <p id="text3">
+   Биз менен бирге болуп,
+   бактылуу күнүбүзгө ортоктош болуңуз!
+  </p>
+ </section>
+
+ <div class="photos">
+  <img src="assets/portrait-1.jpg" alt="Арууке">
+  <img src="assets/portrait-2.jpg" alt="Арууке">
+ </div>
+
+ <section class="panel">
+
+  <p>ТОЙ ЭЭЛЕРИ</p>
+  <h2>Бакыт & Айгүл</h2>
+
+  <div class="ornament">❧ ❀ ❧</div>
+
+  <div class="details">
+
+   <div class="detail">
+    <span id="dateLabel">КҮНҮ</span>
+    <strong id="date">20-декабрь</strong>
+    2026
+   </div>
+
+   <div class="detail">
+    <span id="timeLabel">СААТЫ</span>
+    <strong>16:00</strong>
+   </div>
+
+  </div>
+
+  <h2>Алтын Сарай</h2>
+  <p id="city">Базар-Коргон шаары</p>
+
+  <a class="map"
+   href="https://www.google.com/maps/search/?api=1&query=Алтын+Сарай+Базар-Коргон"
+   target="_blank"
+   id="mapText">
+   КАРТАДАН КӨРҮҮ
+  </a>
+
+ </section>
+
+ <footer>
+  <div class="ornament">✧ ❀ ✧</div>
+  <p id="footerText">
+   Ак тилегиңиздер менен келишиңиздерди күтөбүз!
+  </p>
+ </footer>
+
+</main>
+
+<script>
+function openInvite(){
+ const cover=document.getElementById("cover");
+ cover.classList.add("open");
+
+ const music=document.getElementById("music");
+ music.volume=0.65;
+ music.play().catch(()=>{});
+}
+
+let currentLang="ky";
+
+function changeLang(){
+ currentLang=currentLang==="ky"?"ru":"ky";
+
+ document.getElementById("lang").innerText=
+ currentLang==="ky"?"РУС":"КЫР";
+
+ const ky={
+  openText:"ЧАКЫРУУНУ АЧУУ ҮЧҮН БАСЫҢЫЗ",
+  subtitle:"КЫЗ УЗАТУУ ТОЮНА ЧАКЫРАБЫЗ",
+  text1:"Кызыбыз — үйүбүздүн кубанычы, жүрөгүбүздүн жылуулугу.",
+  text2:"Бүгүн аны ак тилек, ак бата менен жаңы өмүргө узатып жатабыз!",
+  text3:"Биз менен бирге болуп, бактылуу күнүбүзгө ортоктош болуңуз!",
+  dateLabel:"КҮНҮ",
+  date:"20-декабрь",
+  timeLabel:"СААТЫ",
+  city:"Базар-Коргон шаары",
+  mapText:"КАРТАДАН КӨРҮҮ",
+  footerText:"Ак тилегиңиздер менен келишиңиздерди күтөбүз!"
+ };
+
+ const ru={
+  openText:"НАЖМИТЕ, ЧТОБЫ ОТКРЫТЬ",
+  subtitle:"ПРИГЛАШАЕМ НА ПРОВОДЫ НЕВЕСТЫ",
+  text1:"Наша дочь — радость нашего дома и тепло наших сердец.",
+  text2:"Сегодня с добрыми пожеланиями провожаем её в новую жизнь!",
+  text3:"Будем рады, если вы разделите с нами этот счастливый день!",
+  dateLabel:"ДАТА",
+  date:"20 декабря",
+  timeLabel:"ВРЕМЯ",
+  city:"город Базар-Коргон",
+  mapText:"ПОСМОТРЕТЬ НА КАРТЕ",
+  footerText:"Будем ждать вас с добрыми пожеланиями!"
+ };
+
+ const t=currentLang==="ky"?ky:ru;
+
+ Object.keys(t).forEach(id=>{
+  document.getElementById(id).innerText=t[id];
+ });
+}
+</script>
+
+</body>
+  </html>
+  
